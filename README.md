@@ -4,7 +4,7 @@ A Unity 2022.3 3D arcade game. Move the white disk with WASD, the arrows or the 
 
 ## First run
 
-Open this directory in Unity Hub with the built-in renderer. Accept the Input System restart and select Input System Package or Both under Player → Active Input Handling. Import TMP Essential Resources in Window → TextMeshPro. From a fresh checkout run **Arena → Create playable scenes** once. The editor builds the star field, UI sprite, ball prefab, floor and catcher, and registers Start and Game in Build Settings. Press Play in Start.
+Open this directory in Unity Hub with the built-in renderer. Accept the Input System restart and select Input System Package or Both under Player → Active Input Handling. On a clean interactive first open with an unsaved, unmodified empty project, the editor script imports the installed TMP Essentials package and generates the arena. If automatic setup is skipped, import TMP Essential Resources from Window → TextMeshPro and run **Arena → Create playable scenes**. The generator stops if Assets/Generated already exists. The editor builds the star field, UI sprite, ball prefab, floor and catcher, and registers Start and Game in Build Settings. Press Play in Start.
 
 The playable scenes are generated locally. The reference screenshot informed the layout. Exact materials, movement speed and object sizes are reconstructed. Use a landscape game view.
 
