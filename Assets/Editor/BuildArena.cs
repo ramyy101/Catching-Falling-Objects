@@ -6,9 +6,55 @@ using System.IO;
 public static class BuildArena
 {
     const string Root = "Assets/Generated/";
+    const string Settings = "Assets/TextMesh Pro/Resources/TMP Settings.asset";
+    const string Font = "Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset";
+
+    [InitializeOnLoadMethod]
+    static void PrepareOnFirstOpen()
+    {
+        EditorApplication.delayCall += FirstOpen;
+    }
+
+    static void FirstOpen()
+    {
+        if (Application.isBatchMode || EditorApplication.isPlayingOrWillChangePlaymode ||
+            Directory.Exists(Root) || EditorBuildSettings.scenes.Length != 0) return;
+        if (EditorApplication.isCompiling || EditorApplication.isUpdating)
+        {
+            EditorApplication.delayCall += FirstOpen;
+            return;
+        }
+        var current = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+        if (current.isDirty || !string.IsNullOrEmpty(current.path)) return;
+        Build();
+    }
+
+    static void OnImported(string package)
+    {
+        if (!File.Exists(Settings) || !File.Exists(Font)) return;
+        AssetDatabase.importPackageCompleted -= OnImported;
+        EditorApplication.delayCall += FirstOpen;
+    }
+
     [MenuItem("Arena/Create playable scenes")]
     static void Build()
     {
+        if (Directory.Exists(Root))
+        {
+            Debug.LogWarning("Assets/Generated exists. Open Start.unity or move your existing generated assets before rebuilding.");
+            return;
+        }
+        if (!File.Exists(Settings) || !File.Exists(Font))
+        {
+            var info = UnityEditor.PackageManager.PackageInfo.FindForAssetPath("Packages/com.unity.textmeshpro/package.json");
+            if (info == null) { Debug.LogWarning("Install TextMeshPro before building the arena."); return; }
+            var archive = Path.Combine(info.resolvedPath, "Package Resources", "TMP Essential Resources.unitypackage");
+            if (!File.Exists(archive)) { Debug.LogWarning("Import TMP Essential Resources from the TextMeshPro menu."); return; }
+            AssetDatabase.importPackageCompleted -= OnImported;
+            AssetDatabase.importPackageCompleted += OnImported;
+            AssetDatabase.ImportPackage(archive, false);
+            return;
+        }
         if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
         Directory.CreateDirectory(Root+"Resources");
         AssetDatabase.Refresh();
