@@ -1,0 +1,13 @@
+var round = new Round();
+round.Resolve(true);
+round.TogglePause();
+round.Resolve(false);
+if(round.Active || round.Misses != 0) throw new System.Exception("Pause");
+round.TogglePause();
+for(int i=0;i<7;i++)round.Resolve(false);
+if(round.Over)throw new System.Exception("Early game over");
+round.Resolve(false);
+round.Resolve(true);
+if(!round.Over || round.Score!=1 || round.Misses!=8)throw new System.Exception("End state");
+if(!new Round().Active)throw new System.Exception("Restart");
+System.Console.WriteLine("Round checks passed");
