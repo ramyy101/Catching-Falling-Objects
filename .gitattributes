@@ -1,0 +1,8 @@
+# GitHub language statistics only. These rules do not change source files or diffs.
+
+# Unity build artifacts and editor caches. Include game scripts and editor tools.
+Library/** -linguist-detectable
+Temp/** -linguist-detectable
+Builds/** -linguist-detectable
+Checks/bin/** -linguist-detectable
+Checks/obj/** -linguist-detectable
