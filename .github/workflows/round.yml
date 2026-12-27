@@ -2,7 +2,7 @@ name: Game logic checks
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'refactor/**']
     paths: ['Assets/**/*.cs', 'Checks/**', '.github/workflows/round.yml']
 permissions:
   contents: read
@@ -12,7 +12,7 @@ jobs:
     timeout-minutes: 5
     strategy:
       matrix:
-        ref: [main, recovery/unity-6]
+        ref: ['${{ github.sha }}', recovery/unity-6]
     steps:
       - uses: actions/checkout@v4
         with:
