@@ -10,6 +10,10 @@ Original gameplay footage. Visuals in the reconstructed project may differ.
 
 [Watch the demo](docs/media/Unity.mp4) · [Start](docs/media/01-Start.png) · [Catch](docs/media/02-Catch.png) · [GameOver](docs/media/04-GameOver.png)
 
+## Project versions
+
+The main branch builds a reconstructed arena in Unity 2022.3. For the recovered scenes and assets, use [recovery/unity-6](https://github.com/ramyy101/Catching-Falling-Objects/tree/recovery/unity-6) with Unity 6000.0.70f1. Follow the setup instructions on that branch. The automated checks exercise the C# logic for both versions. Scene rendering and physics still require Play mode.
+
 ## First run
 
 Open this directory in Unity Hub with the built-in renderer. Accept the Input System restart and select Input System Package or Both under Player → Active Input Handling. On a clean interactive first open with an unsaved, unmodified empty project, the editor script imports the installed TMP Essentials package and generates the arena. If automatic setup is skipped, import TMP Essential Resources from Window → TextMeshPro and run **Arena → Create playable scenes**. The generator stops if Assets/Generated already exists. The editor builds the star field, UI sprite, ball prefab, floor and catcher, and registers Start and Game in Build Settings. Press Play in Start.

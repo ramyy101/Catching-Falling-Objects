@@ -1,0 +1,25 @@
+name: Game logic checks
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Assets/**/*.cs', 'Checks/**', '.github/workflows/round.yml']
+permissions:
+  contents: read
+jobs:
+  round:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        ref: [main, recovery/unity-6]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Verify game state without the Unity editor
+        run: dotnet run --project Checks
